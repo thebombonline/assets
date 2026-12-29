@@ -1,63 +1,48 @@
-# Bomb Assets
+# TheBomb® footer badge
 
-Public CDN-hosted assets for TheBomb® websites. Served via
-[jsDelivr](https://www.jsdelivr.com/) so updates go live without rebuilding
-consumer sites.
-
-## Assets
-
-### `badge.js` — Footer Credit Badge
-
-Responsive web component credit badge. Drop-in `<script>` + custom element.
-
-**CDN URLs**
-
-| Channel | URL | Cache |
-|---|---|---|
-| Auto-update (latest on `main`) | `https://cdn.jsdelivr.net/gh/thebombonline/assets@main/badge.js` | ~12h (purgeable) |
-| Version-pinned | `https://cdn.jsdelivr.net/gh/thebombonline/assets@v1.0.0/badge.js` | Permanent |
-| Minified auto-update | `https://cdn.jsdelivr.net/gh/thebombonline/assets@main/badge.min.js` | ~12h |
-
-**Usage**
+Use one visible, client-approved credit. Put this script in the layout once and
+place the element in the footer. The ordinary link is available in the original
+HTML and still works if JavaScript or the CDN is blocked. It replaces the
+separate copyright credit.
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/thebombonline/assets@main/badge.js" defer></script>
-<thebomb-badge></thebomb-badge>
+<thebomb-badge theme="dark" location="Made in BC">
+  <a href="https://thebomb.ca/" rel="noopener">Website by TheBomb®</a>
+</thebomb-badge>
 ```
 
-**Attributes** — see the full header comment inside `badge.js` for the LLM
-coding-agent guide (placement, customization, CSS vars, etc.). Key options:
+The script enhances the credit in Shadow DOM. Existing empty elements also work.
+The logo is inline. No extra image host, analytics pixel or client-site storage
+is needed. If your site restricts scripts, allow the jsDelivr script in its CSP.
+In Astro add `is:inline` to the external script.
 
-- `location="Made in BC"` — tagline after the brand
-- `theme="light|dark"` — surface theme
-- `accent="#1d4ed8"` — reveal text color
-- `block` — full-width centered layout
-- `compact` — shortest label at every breakpoint
-- `size="xs|sm|md|lg"` — override responsive auto-sizing
+## Options
 
-## Workflow
+- `theme="light|dark"` selects the surface. Light is the default.
+- `location` sets the desktop tagline. The default is “Made in BC”.
+- `compact` hides the tagline. `block` fills the footer column.
+- `size="xs|sm|md|lg"` overrides automatic sizing.
+- `accent` sets the focus outline and arrow colour. The host accepts
+  `--tb-accent`, `--tb-bg`, `--tb-bg-hover`, `--tb-border`,
+  `--tb-border-hover` and `--tb-fg`.
+- `href` overrides the destination. For a published case study, use its real
+  URL in the fallback link. The script uses that link when no override is set.
+- Ordinary editorial credits are standard followed links. Preserve the site
+  owner's choice of `nofollow`, `sponsored` or `ugc` on the anchor. Paid
+  placements should use `sponsored`. Empty elements accept `rel` directly.
+- `utm="off"` disables automatic campaign tags. Otherwise the destination
+  receives the referring hostname as `utm_source`, `footer-badge` as
+  `utm_medium` and `credit-badge` as `utm_campaign`. Existing values win.
 
-### Updating `badge.js`
+## Releases
 
-```bash
-# 1. Edit badge.js locally
-# 2. Commit + push
-git add badge.js
-git commit -m "badge: describe the change"
-git push
-
-# 3. (Optional) Force-purge the jsDelivr CDN for instant propagation
-curl https://purge.jsdelivr.net/gh/thebombonline/assets@main/badge.js
-```
-
-### Cutting a version-pinned release
-
-```bash
-git tag v1.0.1
-git push origin v1.0.1
-# Consumers can pin to @v1.0.1 for permanent caching
-```
+Open a pull request against protected `main`. Check the fallback, keyboard focus,
+light and dark themes, small screens, and the final link before merging. Both
+`@main/badge.js` and jsDelivr's generated `@main/badge.min.js` follow merged
+changes as caches refresh. A fixed integrity hash is incompatible with this
+automatic channel. Roll back by reverting the change through a pull request.
 
 ## License
 
-Proprietary — © TheBomb. All rights reserved.
+Proprietary © TheBomb. All rights reserved.
