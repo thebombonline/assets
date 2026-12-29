@@ -92,9 +92,16 @@
     constructor() {
       super();
       this.attachShadow({ mode: 'open' }).append(template.content.cloneNode(true));
+      this.fallbackObserver = new MutationObserver(() => this.render());
     }
 
-    connectedCallback() { this.render(); }
+    connectedCallback() {
+      // A synchronously registered element can connect before the parser reaches its link.
+      this.fallbackObserver.observe(this, { childList: true, subtree: true, attributeFilter: ['href', 'rel'] });
+      this.render();
+    }
+
+    disconnectedCallback() { this.fallbackObserver.disconnect(); }
 
     attributeChangedCallback() {
       if (this.isConnected) this.render();
